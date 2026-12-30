@@ -1,4 +1,4 @@
-﻿SELECT
+SELECT
     event_id,
     mmsi,
     vessel_name,

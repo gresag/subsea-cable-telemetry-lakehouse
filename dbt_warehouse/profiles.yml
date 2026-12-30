@@ -1,4 +1,4 @@
-﻿subsea_lakehouse:
+subsea_lakehouse:
   target: dev
   outputs:
     dev:

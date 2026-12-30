@@ -1,10 +1,10 @@
-﻿import json
+import json
 import os
 import random
 import sys
 import time
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -59,7 +59,7 @@ def inject_malformed_das(payload: dict, rng: random.Random) -> str:
     elif defect == "NEGATIVE_ENERGY":
         corrupted["rms_energy"] = -3.75
     elif defect == "FUTURE_EVENT_TIMESTAMP":
-        future_ts = datetime.now(timezone.utc) + timedelta(minutes=10)
+        future_ts = datetime.now(UTC) + timedelta(minutes=10)
         corrupted["event_ts"] = future_ts.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
     return json.dumps(corrupted)
 
@@ -70,7 +70,7 @@ def generate_das_frame(
     now_utc: datetime | None = None,
 ) -> dict:
     """Generate a single 1s DAS telemetry frame with realistic noise, drag spikes, or seismic tremors."""
-    ts = now_utc or datetime.now(timezone.utc)
+    ts = now_utc or datetime.now(UTC)
     baseline_mean = 1.15
     baseline_std = 0.45
 
@@ -123,7 +123,7 @@ def run_producer() -> None:
 
     for elapsed in range(duration_sec):
         tick_start = time.monotonic()
-        now_utc = datetime.now(timezone.utc)
+        now_utc = datetime.now(UTC)
 
         for marker in markers:
             frame = generate_das_frame(marker, elapsed, np_rng, now_utc=now_utc)

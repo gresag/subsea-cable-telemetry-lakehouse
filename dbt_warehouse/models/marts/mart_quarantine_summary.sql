@@ -1,4 +1,4 @@
-﻿{{
+{{
     config(
         post_hook="COPY (SELECT * FROM {{ this }}) TO 'az://gold/mart_quarantine_summary' (FORMAT DELTA, OVERWRITE_OR_IGNORE true)"
     )

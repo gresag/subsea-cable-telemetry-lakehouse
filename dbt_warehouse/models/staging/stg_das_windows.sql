@@ -1,4 +1,4 @@
-﻿SELECT
+SELECT
     event_id,
     cable_segment_id,
     CAST(cable_km AS DOUBLE) AS cable_km,

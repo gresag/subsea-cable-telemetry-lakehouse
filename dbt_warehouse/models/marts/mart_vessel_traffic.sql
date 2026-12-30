@@ -1,4 +1,4 @@
-﻿{{
+{{
     config(
         post_hook="COPY (SELECT * FROM {{ this }}) TO 'az://gold/mart_vessel_traffic' (FORMAT DELTA, OVERWRITE_OR_IGNORE true)"
     )

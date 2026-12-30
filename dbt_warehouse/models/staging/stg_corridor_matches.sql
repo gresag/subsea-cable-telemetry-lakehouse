@@ -1,4 +1,4 @@
-﻿SELECT
+SELECT
     match_id,
     das_event_id,
     ais_event_id,

@@ -1,4 +1,4 @@
-﻿{{
+{{
     config(
         post_hook="COPY (SELECT * FROM {{ this }}) TO 'az://gold/mart_cable_threat_alerts' (FORMAT DELTA, OVERWRITE_OR_IGNORE true)"
     )

@@ -1,4 +1,4 @@
-﻿WITH high_energy_das AS (
+WITH high_energy_das AS (
     SELECT
         time_bucket(INTERVAL '15 seconds', event_timestamp) AS window_start,
         cable_segment_id,
@@ -26,11 +26,11 @@ multi_segment_spikes AS (
 ),
 
 slow_vessels_in_corridor AS (
-    SELECT DISTINCT
-        time_bucket(INTERVAL '15 seconds', das_event_ts) AS window_start
+    SELECT DISTINCT time_bucket(INTERVAL '15 seconds', das_event_ts) AS window_start
     FROM {{ ref('stg_corridor_matches') }}
-    WHERE distance_m <= 500.0
-      AND sog_knots < 3.5
+    WHERE
+        distance_m <= 500.0
+        AND sog_knots < 3.5
 )
 
 SELECT

@@ -1,4 +1,4 @@
-﻿SELECT
+SELECT
     quarantine_id,
     source_topic,
     error_code,

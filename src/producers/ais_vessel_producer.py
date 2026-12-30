@@ -1,10 +1,10 @@
-﻿import json
+import json
 import os
 import random
 import sys
 import time
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from confluent_kafka import Producer
@@ -54,7 +54,7 @@ def inject_malformed_ais(payload: dict, rng: random.Random) -> str:
     elif defect == "NEGATIVE_SPEED":
         corrupted["sog_knots"] = -2.5
     elif defect == "FUTURE_EVENT_TIMESTAMP":
-        future_ts = datetime.now(timezone.utc) + timedelta(minutes=10)
+        future_ts = datetime.now(UTC) + timedelta(minutes=10)
         corrupted["event_ts"] = future_ts.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
     return json.dumps(corrupted)
 
@@ -66,7 +66,7 @@ def generate_ais_frame(
     now_utc: datetime | None = None,
 ) -> dict:
     """Generate a single AIS position report for a vessel."""
-    ts = now_utc or datetime.now(timezone.utc)
+    ts = now_utc or datetime.now(UTC)
 
     if vessel["role"] == "DRAG_THREAT":
         lat = anchor_lat + 0.0010 + (elapsed_sec * 0.00001)
@@ -134,7 +134,7 @@ def run_producer() -> None:
 
     for elapsed in range(0, duration_sec, 2):
         tick_start = time.monotonic()
-        now_utc = datetime.now(timezone.utc)
+        now_utc = datetime.now(UTC)
 
         still_waiting = []
         for release_at, key, val in delayed_buffer:

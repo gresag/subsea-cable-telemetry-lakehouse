@@ -1,4 +1,4 @@
-﻿{{
+{{
     config(
         post_hook="COPY (SELECT * FROM {{ this }}) TO 'az://gold/mart_seismic_events' (FORMAT DELTA, OVERWRITE_OR_IGNORE true)"
     )

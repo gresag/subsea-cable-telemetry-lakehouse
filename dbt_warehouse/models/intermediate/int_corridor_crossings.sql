@@ -1,4 +1,4 @@
-﻿WITH windowed_matches AS (
+WITH windowed_matches AS (
     SELECT
         time_bucket(INTERVAL '10 seconds', das_event_ts) AS window_start,
         cable_segment_id,

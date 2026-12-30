@@ -1,0 +1,66 @@
+﻿{
+  "uid": "subsea-corridor-ops",
+  "title": "Subsea Corridor Ops — Cable Threat & Telemetry Monitor",
+  "tags": ["subsea", "lakehouse", "delta"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Active Cable Threat Alerts (Gold Mart)",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "datasource": {"type": "frser-sqlite-datasource", "uid": "subsea-lakehouse"},
+      "targets": [{"rawSql": "SELECT COUNT(*) AS alert_count FROM mart_cable_threat_alerts", "queryType": "table", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "title": "Corridor Proximity Matches (<= 500m)",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "datasource": {"type": "frser-sqlite-datasource", "uid": "subsea-lakehouse"},
+      "targets": [{"rawSql": "SELECT COUNT(*) AS matches FROM stg_corridor_matches", "queryType": "table", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "title": "Tracked Vessels in Corridor",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "datasource": {"type": "frser-sqlite-datasource", "uid": "subsea-lakehouse"},
+      "targets": [{"rawSql": "SELECT COUNT(DISTINCT mmsi) AS vessels FROM mart_vessel_traffic", "queryType": "table", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "title": "Quarantined Invalid Frames",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0},
+      "datasource": {"type": "frser-sqlite-datasource", "uid": "subsea-lakehouse"},
+      "targets": [{"rawSql": "SELECT COALESCE(SUM(rejected_count), 0) AS quarantined FROM mart_quarantine_summary", "queryType": "table", "refId": "A"}]
+    },
+    {
+      "id": 5,
+      "title": "Vessel Corridor Traffic & Speed Profile (mart_vessel_traffic)",
+      "type": "table",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 6},
+      "datasource": {"type": "frser-sqlite-datasource", "uid": "subsea-lakehouse"},
+      "targets": [{"rawSql": "SELECT mmsi, vessel_name, vessel_type, total_ais_pings, min_sog_knots, avg_sog_knots, max_sog_knots FROM mart_vessel_traffic", "queryType": "table", "refId": "A"}]
+    },
+    {
+      "id": 6,
+      "title": "Spatiotemporal Corridor Matches (<= 500m Buffer)",
+      "type": "table",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 6},
+      "datasource": {"type": "frser-sqlite-datasource", "uid": "subsea-lakehouse"},
+      "targets": [{"rawSql": "SELECT cable_segment_id, mmsi, vessel_name, ROUND(MIN(distance_m), 2) AS min_dist_m, ROUND(MIN(sog_knots), 2) AS min_sog_knots, ROUND(MAX(z_das), 4) AS max_z_das, COUNT(*) AS events FROM stg_corridor_matches GROUP BY 1,2,3", "queryType": "table", "refId": "A"}]
+    },
+    {
+      "id": 7,
+      "title": "DAS Fiber-Optic Acoustic Strain (z_das) by Cable Segment",
+      "type": "timeseries",
+      "gridPos": {"h": 9, "w": 24, "x": 0, "y": 15},
+      "datasource": {"type": "frser-sqlite-datasource", "uid": "subsea-lakehouse"},
+      "targets": [{"rawSql": "SELECT datetime(event_timestamp) AS time, cable_segment_id, z_das FROM stg_das_windows ORDER BY time", "queryType": "timeSeries", "refId": "A"}]
+    }
+  ]
+}
