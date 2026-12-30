@@ -167,6 +167,7 @@ make test-all
 * **Quality Gate:** `dbt_warehouse/tests/assert_alert_spatial_bounds.sql` fails the build if any generated alert exceeds the `500m` corridor threshold.
 ---
 
+
 ## Key Design Decisions
 
 * **Streaming ELT over Legacy ETL:** Saving raw data in `bronze/` first lets us run the pipeline anytime if we adjust our alert thresholds.
