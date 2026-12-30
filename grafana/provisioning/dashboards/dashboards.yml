@@ -1,7 +1,0 @@
-﻿apiVersion: 1
-providers:
-  - name: SubseaOps
-    folder: Subsea Corridor
-    type: file
-    options:
-      path: /var/lib/grafana/dashboards
