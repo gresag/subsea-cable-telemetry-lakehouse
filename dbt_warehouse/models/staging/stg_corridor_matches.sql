@@ -1,0 +1,23 @@
+﻿SELECT
+    match_id,
+    das_event_id,
+    ais_event_id,
+    cable_segment_id,
+    CAST(cable_km AS DOUBLE) AS cable_km,
+    CAST(cable_lat AS DOUBLE) AS cable_lat,
+    CAST(cable_lon AS DOUBLE) AS cable_lon,
+    CAST(rms_energy AS DOUBLE) AS rms_energy,
+    CAST(z_das AS DOUBLE) AS z_das,
+    CAST(dominant_freq_hz AS DOUBLE) AS dominant_freq_hz,
+    mmsi,
+    vessel_name,
+    vessel_type,
+    CAST(vessel_lat AS DOUBLE) AS vessel_lat,
+    CAST(vessel_lon AS DOUBLE) AS vessel_lon,
+    CAST(sog_knots AS DOUBLE) AS sog_knots,
+    CAST(cog AS DOUBLE) AS cog,
+    CAST(distance_m AS DOUBLE) AS distance_m,
+    CAST(das_event_ts AS TIMESTAMP) AS das_event_ts,
+    CAST(ais_event_ts AS TIMESTAMP) AS ais_event_ts,
+    CAST(event_date AS DATE) AS event_date
+FROM delta_scan('az://silver/corridor_matches')

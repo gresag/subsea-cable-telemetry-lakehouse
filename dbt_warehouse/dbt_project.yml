@@ -1,0 +1,21 @@
+﻿name: 'subsea_cable_telemetry'
+version: '1.0.0'
+config-version: 2
+
+profile: 'subsea_lakehouse'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  subsea_cable_telemetry:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
