@@ -1,0 +1,12 @@
+﻿.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dbt_warehouse/target/
+dbt_warehouse/dbt_packages/
+dbt_warehouse/logs/
+spark-warehouse/
+derby.log
+metastore_db/
