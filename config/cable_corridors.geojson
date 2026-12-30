@@ -1,0 +1,86 @@
+﻿{
+  "type": "FeatureCollection",
+  "name": "north_sea_subsea_corridor",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "cable_segment_id": "NORNED-SEG-01",
+        "cable_name": "NorNed HVDC Link",
+        "start_km": 0.0,
+        "end_km": 20.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [6.8450, 53.4380],
+          [6.7200, 53.6100]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cable_segment_id": "NORNED-SEG-02",
+        "cable_name": "NorNed HVDC Link",
+        "start_km": 20.0,
+        "end_km": 40.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [6.7200, 53.6100],
+          [6.5800, 53.7900]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cable_segment_id": "NORNED-SEG-03",
+        "cable_name": "NorNed HVDC Link",
+        "start_km": 40.0,
+        "end_km": 60.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [6.5800, 53.7900],
+          [6.4300, 53.9750]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cable_segment_id": "NORNED-SEG-04",
+        "cable_name": "NorNed HVDC Link",
+        "start_km": 60.0,
+        "end_km": 80.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [6.4300, 53.9750],
+          [6.2900, 54.1600]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cable_segment_id": "NORNED-SEG-05",
+        "cable_name": "NorNed HVDC Link",
+        "start_km": 80.0,
+        "end_km": 100.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [6.2900, 54.1600],
+          [6.1500, 54.3450]
+        ]
+      }
+    }
+  ]
+}
