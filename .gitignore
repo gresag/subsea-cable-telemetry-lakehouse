@@ -17,3 +17,5 @@ lakehouse_data/
 *.db
 
 **/.user.yml
+
+logs/
