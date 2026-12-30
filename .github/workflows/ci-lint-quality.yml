@@ -1,0 +1,26 @@
+name: Lint & Code Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install linters
+        run: pip install ruff sqlfluff
+
+      - name: Run Ruff lint check
+        run: ruff check src/ tests/ scripts/ config/
+
+      - name: Run SQLFluff on dbt models and tests
+        run: sqlfluff lint dbt_warehouse/models/ dbt_warehouse/tests/ --dialect duckdb
