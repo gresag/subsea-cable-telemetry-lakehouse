@@ -164,10 +164,21 @@
       },
       "targets": [
         {
-          "queryText": "SELECT unixepoch(event_timestamp) * 1000 AS time, cable_segment_id, z_das FROM stg_das_windows ORDER BY time",
-          "queryType": "timeSeries",
+          "queryText": "SELECT unixepoch(event_timestamp) AS time, cable_segment_id, z_das FROM stg_das_windows ORDER BY time",
+          "queryType": "table",
           "refId": "A",
-          "rawQueryText": "SELECT unixepoch(event_timestamp) * 1000 AS time, cable_segment_id, z_das FROM stg_das_windows ORDER BY time"
+          "rawQueryText": "SELECT unixepoch(event_timestamp) AS time, cable_segment_id, z_das FROM stg_das_windows ORDER BY time",
+          "timeColumns": [
+            "time"
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
         }
       ]
     }
