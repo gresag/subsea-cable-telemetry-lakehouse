@@ -18,6 +18,7 @@ load_dotenv()
 
 CORRIDOR_GEOJSON = PROJECT_ROOT / "config" / "cable_corridors.geojson"
 
+
 def get_seg02_anchor_point() -> tuple[float, float]:
     """Return the midpoint (lat, lon) of NORNED-SEG-02 for anchor-drag simulation."""
     with CORRIDOR_GEOJSON.open("r", encoding="utf-8") as f:
@@ -30,6 +31,7 @@ def get_seg02_anchor_point() -> tuple[float, float]:
             lat = (coords[0][1] + coords[-1][1]) / 2.0
             return lat, lon
     raise ValueError("NORNED-SEG-02 not found in cable_corridors.geojson")
+
 
 def inject_malformed_ais(payload: dict, rng: random.Random) -> str:
     """Return a deliberately corrupted JSON string or out-of-bounds AIS frame."""
@@ -57,6 +59,7 @@ def inject_malformed_ais(payload: dict, rng: random.Random) -> str:
         future_ts = datetime.now(UTC) + timedelta(minutes=10)
         corrupted["event_ts"] = future_ts.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
     return json.dumps(corrupted)
+
 
 def generate_ais_frame(
     vessel: dict,
@@ -96,6 +99,7 @@ def generate_ais_frame(
         "event_ts": ts.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z",
         "producer_version": "1.0.0",
     }
+
 
 def run_producer() -> None:
     bootstrap = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
@@ -173,6 +177,7 @@ def run_producer() -> None:
 
     producer.flush(10)
     print(f"[AIS PRODUCER] Finished. Published {sent_count} messages.")
+
 
 if __name__ == "__main__":
     run_producer()

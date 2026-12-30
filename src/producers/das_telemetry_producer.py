@@ -19,6 +19,7 @@ load_dotenv()
 
 CORRIDOR_GEOJSON = PROJECT_ROOT / "config" / "cable_corridors.geojson"
 
+
 def load_cable_markers() -> list[dict]:
     """Load cable segments and compute midpoint coordinates and kilometer markers."""
     with CORRIDOR_GEOJSON.open("r", encoding="utf-8") as f:
@@ -39,6 +40,7 @@ def load_cable_markers() -> list[dict]:
             }
         )
     return markers
+
 
 def inject_malformed_das(payload: dict, rng: random.Random) -> str:
     """Return a deliberately corrupted JSON string or out-of-bounds DAS frame."""
@@ -62,6 +64,7 @@ def inject_malformed_das(payload: dict, rng: random.Random) -> str:
         future_ts = datetime.now(UTC) + timedelta(minutes=10)
         corrupted["event_ts"] = future_ts.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
     return json.dumps(corrupted)
+
 
 def generate_das_frame(
     marker: dict,
@@ -107,6 +110,7 @@ def generate_das_frame(
         "producer_version": "1.0.0",
     }
 
+
 def run_producer() -> None:
     bootstrap = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
     topic = os.getenv("KAFKA_TOPIC_DAS", "telemetry.raw.das")
@@ -143,6 +147,7 @@ def run_producer() -> None:
 
     producer.flush(10)
     print(f"[DAS PRODUCER] Finished. Published {sent_count} messages.")
+
 
 if __name__ == "__main__":
     run_producer()

@@ -193,7 +193,9 @@ def run_silver_correlator() -> None:
         )
         .filter(F.col("distance_m") <= 500.0)
         .select(
-            F.concat_ws("_", F.col("d.event_id"), F.col("a.event_id")).alias("match_id"),
+            F.concat_ws("_", F.col("d.event_id"), F.col("a.event_id")).alias(
+                "match_id"
+            ),
             F.col("d.event_id").alias("das_event_id"),
             F.col("a.event_id").alias("ais_event_id"),
             F.col("d.cable_segment_id"),
