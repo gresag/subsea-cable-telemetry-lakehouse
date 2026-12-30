@@ -10,3 +10,10 @@ dbt_warehouse/logs/
 spark-warehouse/
 derby.log
 metastore_db/
+
+lakehouse_data/
+*.duckdb
+*.duckdb.wal
+*.db
+
+**/.user.yml
