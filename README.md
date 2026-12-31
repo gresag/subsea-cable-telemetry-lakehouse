@@ -1,4 +1,4 @@
-
+﻿
 # Subsea Cable Telemetry Lakehouse
 
 A real-time streaming ELT lakehouse for subsea fiber-optic acoustic telemetry (**DAS**) and maritime vessel (**AIS**) tracking on **Microsoft Azure**. Built with **Apache Kafka, PySpark, Delta Lake (ADLS Gen2), dbt-DuckDB, and Grafana**.
@@ -167,7 +167,6 @@ make test-all
 * **Quality Gate:** `dbt_warehouse/tests/assert_alert_spatial_bounds.sql` fails the build if any generated alert exceeds the `500m` corridor threshold.
 ---
 
-
 ## Key Design Decisions
 
 * **Streaming ELT over Legacy ETL:** Saving raw data in `bronze/` first lets us run the pipeline anytime if we adjust our alert thresholds.
@@ -185,6 +184,61 @@ ruff check src/ tests/ config/
 cd dbt_warehouse && dbt build
 ```
 
+## Screenshots
+
+### Kafka Producers
+![Kafka Topics & Payloads](docs/images/kafka-producers.png)
+
+This shows the live streaming producers sending simulated subsea fiber vibration readings and North Sea ship GPS updates into Apache Kafka (`KRaft` mode):
+
+* **Kafka Input Streams:** `telemetry.raw.das` (fiber-optic vibration windows) and `telemetry.raw.ais` (ship coordinates, speed, and heading).
+* **Sample DAS & AIS Payloads:** Shows real-time JSON events carrying `cable_segment_id`, `rms_energy`, `baseline_mean`, and `dominant_freq_hz` alongside vessel `mmsi`, `sog_knots`, and `lat`/`lon` coordinates.
+* **Stream Throughput:** Confirms the `60s` simulation completed cleanly with **`90` AIS messages** and **`300` DAS messages** published to Kafka.
+  
+---
+
+### Azurite Delta Lake Containers
+![Azurite Delta Containers](docs/images/azurite-delta-containers.png)
+
+This shows the Delta Lake storage layout inside Azurite (Azure Blob Storage emulator) after PySpark processes the live Kafka streams:
+
+* **`BRONZE` (`8 blobs`):** Unchanged raw Delta tables (`ais_raw` and `das_raw`) partitioned by `event_date` and `cable_segment_id` with `_delta_log` history logs.
+* **`SILVER` (`11 blobs`):** Cleaned, unique ship positions (`ais_deduped`) and nearby ship matches (`corridor_matches`) within `500m` of the NorNed cable.
+* **`QUARANTINE` (`2 blobs`):** Invalid data records (`invalid_telemetry`) caught at ingestion and isolated so corrupted data never enters Silver or Gold.
+* **`GOLD` (`0 blobs` at ingestion):** Later, we injected a simulated cable-drag event (`1.8` knots, `42.5m` distance, `5.42 z_das` strain) into Silver (`corridor_matches`) and ran `dbt build`, which automatically generated the Gold alert (`mart_cable_threat_alerts`) shown in Grafana.
+
+---
+
+### dbt-DuckDB Build Results
+![Dbt_Reconciliation](docs/images/dbt-results.png)
+![Dbt_Build_Results](docs/images/dbt-build-results.png)
+
+This confirms `dbt-duckdb` built all staging, intermediate, and Gold mart models directly on top of the Delta Lake tables and passed all automated data quality checks:
+
+* **Full Pipeline Build (`PASS=11 WARN=0 ERROR=0`):** Built 6 view models (`stg_*` and `int_*`) and 4 Gold table models (`mart_cable_threat_alerts`, `mart_seismic_events`, `mart_vessel_traffic`, and `mart_quarantine_summary`) in **`1.37s`**.
+* **Automated Data Quality Check:** `assert_alert_spatial_bounds` passed (`PASS in 0.06s`), guaranteeing zero alerts are generated outside the `500m` cable corridor buffer.
+* **Gold Mart Query Output:** Verifies normal vessel crossings (`65` match events each on `NORNED-SEG-02` and `NORNED-SEG-04` at `8.4`–`14.2` knots and low `0.43`–`0.73` vibration levels) are summarized cleanly without triggering false alerts.
+
+---
+
+### Live Grafana Corridor Dashboard
+![Subsea Corridor Grafana Dashboard](docs/images/grafana-dashboard.png)
+
+This dashboard shows live alerts, vessel traffic and data quality checks across the subsea cable corridor:
+
+* **Active Cable Threat Alerts (`1`):** Triggers when a ship slows down (`< 3.5` knots), moves within `500m` of the cable, and causes a sudden vibration jump (`z_das > 3.5`) at the same time caught at `42.5m` distance, `1.80` knots speed and `5.42` vibration level.
+* **Corridor Proximity Matches (`132`):** Total times a ship passed within `500m` of the cable inside a `±30s` time window. Normal ships passing by (`130` matches) are tracked without triggering false alerts.
+* **Tracked Vessels in Corridor (`3`):** Active ships monitored near the NorNed cable (*NORTH SEA EXPRESS*, *MV NORDIC TRADER*, and *BERGEN FJORD*), tracking their minimum, average, and maximum speeds (`8.40` to `14.2` knots during normal travel).
+* **Quarantined Invalid Frames (`2`):** Corrupted and invalid messages (like impossible GPS coordinates, bad MMSI numbers, or negative vibration values) caught at ingestion and separated into `quarantine/` so they never triggers false alerts.
+* **DAS Fiber-Optic Acoustic Strain (`z_das`) by Cable Segment:** Live vibration chart across all 5 cable sections (`NORNED-SEG-01` through `NORNED-SEG-05`), making it easy to spot sudden vibration spikes above normal ocean movement (`-1.5` to `+1.5`).
+
+---
+
+### GitHub Actions CI/CD
+![Github Actions](docs/images/actions-ci-cd.png)
+
+
 ## License
 
 MIT
+
