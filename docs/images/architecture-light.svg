@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 736" width="1080" height="736">
+  <defs>
+    <marker id="arrow-muted-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656e78"/>
+    </marker>
+    <marker id="arrow-red-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c9383e"/>
+    </marker>
+  </defs>
+
+  <!-- STAGE 1: STREAMING -->
+  <rect x="2" y="2" width="196" height="732" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="100" y="38" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="0.5">1 · STREAMING</text>
+
+  <rect x="9" y="84" width="182" height="190" rx="6" fill="#ecf5ff" stroke="#569ce3" stroke-width="1.4"/>
+  <text x="100" y="124" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Telemetry Producers</text>
+  <text x="100" y="156" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">DAS Fiber (10Hz–1kHz)</text>
+  <text x="100" y="184" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">AIS Vessel GPS (WGS84)</text>
+  <text x="100" y="212" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">~2% Synthetic Faults</text>
+
+  <line x1="100" y1="274" x2="100" y2="398" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+  <rect x="16" y="311" width="168" height="48" rx="5" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.1"/>
+  <text x="100" y="331" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Partition Keys:</text>
+  <text x="100" y="350" text-anchor="middle" fill="#1463b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">cable_segment_id · mmsi</text>
+
+  <rect x="9" y="404" width="182" height="190" rx="6" fill="#ecf5ff" stroke="#569ce3" stroke-width="1.4"/>
+  <text x="100" y="444" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Apache Kafka (KRaft)</text>
+  <text x="100" y="476" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">telemetry.raw.das</text>
+  <text x="100" y="504" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">telemetry.raw.ais</text>
+  <text x="100" y="532" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">dlq.telemetry.invalid</text>
+
+  <!-- STAGE 2: DELTA LAKEHOUSE -->
+  <rect x="228" y="2" width="624" height="732" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="540" y="38" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="0.5">2 · DELTA LAKEHOUSE (ADLS GEN2 / AZURITE)</text>
+
+  <!-- Bronze Zone -->
+  <rect x="235" y="58" width="194" height="660" rx="6" fill="#ffffff" stroke="#d7dde5" stroke-width="1.2"/>
+  <text x="332" y="89" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Bronze — Raw ELT</text>
+
+  <rect x="240" y="110" width="184" height="134" rx="6" fill="#ebf9ef" stroke="#4cae68" stroke-width="1.4"/>
+  <text x="332" y="146" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">PySpark Bounds Gate</text>
+  <text x="332" y="175" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">WGS84 · MMSI · Energy ≥ 0</text>
+  <text x="332" y="201" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">Schema Validation</text>
+
+  <line x1="332" y1="244" x2="332" y2="318" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+  <rect x="280" y="266" width="104" height="28" rx="4" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.1"/>
+  <text x="332" y="285" text-anchor="middle" fill="#1e7e3c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="600">Valid Frame</text>
+
+  <rect x="240" y="324" width="184" height="132" rx="6" fill="#f5eeff" stroke="#966ee3" stroke-width="1.4"/>
+  <text x="332" y="360" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">bronze/</text>
+  <text x="332" y="389" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">ais_raw · das_raw</text>
+  <text x="332" y="417" text-anchor="middle" fill="#6a737d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2">Append-Only Delta</text>
+
+  <line x1="332" y1="456" x2="332" y2="534" stroke="#c9383e" stroke-width="1.55" stroke-dasharray="4,3" marker-end="url(#arrow-red-light)"/>
+  <rect x="270" y="480" width="124" height="28" rx="4" fill="#fff7f7" stroke="#df6e6e" stroke-width="1.1"/>
+  <text x="332" y="499" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="600">Malformed (~2%)</text>
+
+  <rect x="240" y="540" width="184" height="148" rx="6" fill="#fdf0ef" stroke="#df6e6e" stroke-width="1.4"/>
+  <text x="332" y="578" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">quarantine/ &amp; DLQ</text>
+  <text x="332" y="607" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">invalid_telemetry</text>
+  <text x="332" y="635" text-anchor="middle" fill="#6a737d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2">Tagged with error_code</text>
+
+  <!-- Silver Zone -->
+  <rect x="443" y="58" width="194" height="660" rx="6" fill="#ffffff" stroke="#d7dde5" stroke-width="1.2"/>
+  <text x="540" y="89" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Silver — Spatial Join</text>
+
+  <rect x="448" y="110" width="184" height="164" rx="6" fill="#ebf9ef" stroke="#4cae68" stroke-width="1.4"/>
+  <text x="540" y="146" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Spatial Correlator</text>
+  <text x="540" y="175" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">Deduplicate AIS by MMSI</text>
+  <text x="540" y="201" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">500m Haversine Buffer</text>
+  <text x="540" y="227" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">15s Late GPS Watermark</text>
+
+  <line x1="540" y1="274" x2="540" y2="354" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+  <rect x="472" y="299" width="136" height="28" rx="4" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.1"/>
+  <text x="540" y="318" text-anchor="middle" fill="#1e7e3c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="600">ACID Delta MERGE</text>
+
+  <rect x="448" y="360" width="184" height="164" rx="6" fill="#f5eeff" stroke="#966ee3" stroke-width="1.4"/>
+  <text x="540" y="396" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">silver/</text>
+  <text x="540" y="425" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">ais_deduped</text>
+  <text x="540" y="451" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">corridor_matches</text>
+  <text x="540" y="479" text-anchor="middle" fill="#6a737d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2">Z-Ordered (segment, ts)</text>
+
+  <!-- Gold Zone -->
+  <rect x="651" y="58" width="194" height="660" rx="6" fill="#ffffff" stroke="#d7dde5" stroke-width="1.2"/>
+  <text x="748" y="89" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Gold — Analytics Marts</text>
+
+  <rect x="656" y="110" width="184" height="164" rx="6" fill="#ebf9ef" stroke="#4cae68" stroke-width="1.4"/>
+  <text x="748" y="140" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">dbt-DuckDB Models</text>
+  <text x="748" y="168" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2">stg_das_windows · stg_ais</text>
+  <text x="748" y="194" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2">int_corridor_crossings</text>
+  <text x="748" y="220" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2">int_seismic_clusters</text>
+  <text x="748" y="248" text-anchor="middle" fill="#6a737d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8">Seismic vs. Drag Logic</text>
+
+  <line x1="748" y1="274" x2="748" y2="348" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+  <rect x="657" y="296" width="182" height="28" rx="4" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.1"/>
+  <text x="748" y="315" text-anchor="middle" fill="#1e7e3c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">assert_alert_spatial_bounds</text>
+
+  <rect x="656" y="354" width="184" height="226" rx="6" fill="#f5eeff" stroke="#966ee3" stroke-width="1.4"/>
+  <text x="748" y="388" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">gold/ (4 Marts)</text>
+  <text x="748" y="418" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">mart_cable_threat_alerts</text>
+  <text x="748" y="446" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">mart_seismic_events</text>
+  <text x="748" y="474" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">mart_vessel_traffic</text>
+  <text x="748" y="502" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8">mart_quarantine_summary</text>
+  <text x="748" y="536" text-anchor="middle" fill="#6a737d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2">Delta Tables on ADLS Gen2</text>
+
+  <!-- STAGE 3: OBSERVABILITY -->
+  <rect x="882" y="2" width="196" height="732" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="980" y="38" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="0.5">3 · OBSERVABILITY</text>
+
+  <rect x="889" y="96" width="182" height="190" rx="6" fill="#ecf5ff" stroke="#569ce3" stroke-width="1.4"/>
+  <text x="980" y="136" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Grafana Ops</text>
+  <text x="980" y="168" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">Corridor Acoustic Strain</text>
+  <text x="980" y="196" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">Vessel Speed &amp; Proximity</text>
+  <text x="980" y="224" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">Quarantine DLQ Audit</text>
+
+  <line x1="980" y1="426" x2="980" y2="296" stroke="#c9383e" stroke-width="1.55" stroke-dasharray="4,3" marker-end="url(#arrow-red-light)"/>
+  <rect x="916" y="346" width="128" height="30" rx="4" fill="#fff7f7" stroke="#df6e6e" stroke-width="1.1"/>
+  <text x="980" y="366" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="600">Live Alert Panel</text>
+
+  <rect x="889" y="434" width="182" height="190" rx="6" fill="#fdf0ef" stroke="#df6e6e" stroke-width="1.4"/>
+  <text x="980" y="474" text-anchor="middle" fill="#22272e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Corridor Alerts</text>
+  <text x="980" y="506" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">z_das &gt; 3.5σ</text>
+  <text x="980" y="534" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">SOG &lt; 3.5 knots</text>
+  <text x="980" y="562" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">Dist ≤ 500m (±30s)</text>
+
+  <!-- CROSS-BOUNDARY CONNECTORS -->
+  <path d="M 191 499 L 213 499 L 213 177 L 235 177" fill="none" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+  <rect x="183" y="317" width="60" height="42" rx="4" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.1"/>
+  <text x="213" y="335" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">Kafka</text>
+  <text x="213" y="351" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">Stream</text>
+
+  <path d="M 424 390 L 436 390 L 436 192 L 443 192" fill="none" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+  <path d="M 632 442 L 644 442 L 644 192 L 651 192" fill="none" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+
+  <path d="M 424 614 L 644 614 L 644 536 L 651 536" fill="none" stroke="#c9383e" stroke-width="1.55" stroke-dasharray="4,3" marker-end="url(#arrow-red-light)"/>
+  <rect x="482" y="600" width="116" height="28" rx="4" fill="#fff7f7" stroke="#df6e6e" stroke-width="1.1"/>
+  <text x="540" y="619" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">DLQ Audit Scan</text>
+
+  <path d="M 840 468 L 867 468 L 867 191 L 884 191" fill="none" stroke="#656e78" stroke-width="1.55" marker-end="url(#arrow-muted-light)"/>
+  <rect x="835" y="289" width="64" height="42" rx="4" fill="#ffffff" stroke="#cbd2dc" stroke-width="1.1"/>
+  <text x="867" y="307" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">DuckDB</text>
+  <text x="867" y="323" text-anchor="middle" fill="#4d555e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">Plugin</text>
+
+  <path d="M 840 520 L 884 520" fill="none" stroke="#c9383e" stroke-width="1.55" stroke-dasharray="4,3" marker-end="url(#arrow-red-light)"/>
+  <rect x="829" y="505" width="76" height="28" rx="4" fill="#fff7f7" stroke="#df6e6e" stroke-width="1.1"/>
+  <text x="867" y="524" text-anchor="middle" fill="#b02329" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">Alert Rules</text>
+</svg>

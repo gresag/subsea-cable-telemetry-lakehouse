@@ -21,25 +21,8 @@ Subsea power and internet cables sit unprotected on the ocean floor, where ship 
 
 ## Data Flow & System Architecture
 
-```mermaid
-flowchart TD
-    GEN["das_telemetry_producer.py & ais_vessel_producer.py<br/>Python NumPy · Subsea Fiber Strain & North Sea AIS"] -->|"Keyed by cable_segment_id & mmsi"| KFK["Apache Kafka (KRaft Mode)<br/>telemetry.raw.das · telemetry.raw.ais"]
-
-    KFK --> SPK_BRZ["bronze_stream_ingest.py<br/>PySpark Schema & Bounds Gate"]
-    SPK_BRZ -->|"Coordinate, MMSI & Sensor Validation"| VAL{"Valid Frame?"}
-
-    VAL -->|"No — ~2% Malformed"| QRT[("ADLS Gen2 / Azurite: quarantine/<br/>Rejected Records + Error Code & DLQ")]
-    VAL -->|"Yes — Raw ELT Load"| BRZ[("ADLS Gen2 / Azurite: bronze/<br/>Raw Append-Only Delta Tables")]
-
-    BRZ --> SPK_SLV["silver_spatial_correlator.py<br/>15s Watermark + 500m Corridor Stream Join"]
-    SPK_SLV -->|"ACID Delta MERGE"| SLV[("ADLS Gen2 / Azurite: silver/<br/>Deduplicated Telemetry & Spatial Matches")]
-
-    SLV -->|"Native Delta Scan"| DBT["dbt-duckdb<br/>Staging to Intermediate to Marts"]
-    DBT -->|"assert_alert_spatial_bounds.sql"| GLD[("ADLS Gen2 / Azurite: gold/<br/>Anchor-Drag Alerts & Seismic Marts")]
-
-    GLD -->|"DuckDB Datasource Plugin"| GRF["Grafana Dashboard<br/>Corridor Map, Seismic Spikes & DLQ Metrics"]
-    QRT -->|"Pipeline Health"| GRF
-```
+![Subsea Cable Telemetry Lakehouse Architecture](docs/images/architecture-dark.svg#gh-dark-mode-only)
+![Subsea Cable Telemetry Lakehouse Architecture](docs/images/architecture-light.svg#gh-light-mode-only)
 
 ## Azure Storage Layout
 
@@ -89,7 +72,8 @@ subsea-cable-telemetry-lakehouse/
 │   ├── models/
 │   │   ├── staging/                         # stg_das_windows, stg_ais_positions (Delta scans)
 │   │   ├── intermediate/                    # int_corridor_crossings, int_seismic_clusters
-│   │   └── marts/                           # mart_cable_threat_alerts, mart_quarantine_summary
+│   │   └── marts/                           # mart_cable_threat_alerts.sql, mart_quarantine_summary.sql, 
+                                               mart_seismic_events.sql, mart_vessel_traffic.sql 
 │   ├── tests/
 │   │   └── assert_alert_spatial_bounds.sql  # Fails build if any alert exceeds 500m corridor buffer
 │   └── dbt_project.yml
