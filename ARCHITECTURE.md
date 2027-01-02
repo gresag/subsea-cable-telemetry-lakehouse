@@ -1,4 +1,4 @@
-# System Architecture & Technical Specifications
+# System Architecture
 
 This document defines the streaming topology, Kafka event schemas, event-time delay buffer rules, spatial correlation math and Delta Lake storage layout for the **Subsea Cable Telemetry Lakehouse**. 
 
