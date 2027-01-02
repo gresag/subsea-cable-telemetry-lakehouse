@@ -24,6 +24,8 @@ Subsea power and internet cables sit unprotected on the ocean floor, where ship 
 ![Subsea Cable Telemetry Lakehouse Architecture](docs/images/architecture-dark.svg#gh-dark-mode-only)
 ![Subsea Cable Telemetry Lakehouse Architecture](docs/images/architecture-light.svg#gh-light-mode-only)
 
+---
+
 ## Azure Storage Layout
 
 All four folders (`bronze/`, `silver/`, `gold/`, `quarantine/`) save **Delta Lake** tables using the **Microsoft Azure Blob Storage / ADLS Gen2** format (`wasbs://` / `abfss://`). 
