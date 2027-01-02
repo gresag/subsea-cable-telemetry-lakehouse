@@ -3,7 +3,6 @@
 
 A real-time streaming ELT lakehouse for subsea fiber-optic acoustic telemetry (**DAS**) and maritime vessel (**AIS**) tracking on **Microsoft Azure**. Built with **Apache Kafka, PySpark, Delta Lake (ADLS Gen2), dbt-DuckDB, and Grafana**.
 
----
 
 ## Operational & Domain Context
 
@@ -40,6 +39,7 @@ All four folders (`bronze/`, `silver/`, `gold/`, `quarantine/`) save **Delta Lak
 * **Local Execution (Default):** Runs locally in Docker using **Azurite** (Microsoft's official open-source Azure Storage tool) so anyone can test the full pipeline offline with zero cloud costs or login keys.
 * **Azure Ready:** Storage paths are decoupled via `.env` (`STORAGE_BACKEND`), allowing the exact same PySpark and dbt code to connect to a live Microsoft Azure Storage account without changing pipeline logic.
 
+---
 
 ## Project Structure
 
@@ -91,6 +91,7 @@ subsea-cable-telemetry-lakehouse/
 └── requirements.txt
 ```
 
+---
 
 ## Tech Stack
 
@@ -170,6 +171,8 @@ ruff check src/ tests/ config/
 cd dbt_warehouse && dbt build
 ```
 
+---
+
 ## Screenshots
 
 ### Kafka Producers
@@ -223,6 +226,7 @@ This dashboard shows live alerts, vessel traffic and data quality checks across 
 ### GitHub Actions CI/CD
 ![Github Actions](docs/images/actions-ci-cd.png)
 
+---
 
 ## License
 
